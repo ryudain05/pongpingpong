@@ -1,0 +1,45 @@
+# ===== Secrets / env =====
+.env
+backend/.env
+*.env.local
+
+# ===== Python (backend) =====
+backend/venv/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ===== Flutter / Dart (frontend) =====
+frontend/build/
+frontend/.dart_tool/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/.pub-cache/
+frontend/.pub/
+frontend/coverage/
+**/generated_plugin_registrant.dart
+
+# Android
+frontend/android/.gradle/
+frontend/android/local.properties
+frontend/android/app/debug/
+frontend/android/app/release/
+frontend/**/*.iml
+
+# iOS
+frontend/ios/Pods/
+frontend/ios/.symlinks/
+frontend/ios/Flutter/Flutter.framework/
+frontend/ios/Flutter/Flutter.podspec
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.iml
+
+# ===== OS =====
+.DS_Store
+
+# ===== Figma dump (대용량 원본 — 분석 문서는 커밋, 원본 JSON은 제외) =====
+docs/figma/figma-file-full.json
