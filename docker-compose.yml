@@ -1,0 +1,28 @@
+# PingPong 로컬 개발용 DB (MariaDB).
+# ADR-007: 현재는 DB만 컨테이너로 기동한다. 백엔드는 로컬 venv로 실행.
+# 백엔드 컨테이너화 및 자동 재배포는 추후 CI/CD(GitHub Actions)에서 추가 예정.
+services:
+  db:
+    image: mariadb:11.4
+    container_name: pingpong-mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-pingpong}
+      MARIADB_USER: ${DB_USER:-pingpong}
+      MARIADB_PASSWORD: ${DB_PASSWORD:-pingpong}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - pingpong_db_data:/var/lib/mysql
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pingpong_db_data:
